@@ -1,0 +1,7 @@
+#
+# Minimal dependencies for the local automation pipeline.
+# Everything else uses the Python standard library.
+#
+
+Flask>=3.0.0,<4.0.0
+

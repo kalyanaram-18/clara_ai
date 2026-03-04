@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="card">
+    <div class="section-title">Accounts</div>
+    {% if not accounts %}
+      <p class="muted">No accounts detected yet. Run the pipeline and then refresh this page.</p>
+    {% else %}
+      <table>
+        <thead>
+          <tr>
+            <th>Account</th>
+            <th>Versions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for account in accounts %}
+            <tr>
+              <td>
+                <a href="{{ url_for('account_detail', account_id=account.id) }}">{{ account.id }}</a>
+              </td>
+              <td>
+                {% if account.has_v1 %}
+                  <span class="pill pill-green">v1</span>
+                {% else %}
+                  <span class="pill pill-gray">v1 missing</span>
+                {% endif %}
+                {% if account.has_v2 %}
+                  <span class="pill pill-green">v2</span>
+                {% else %}
+                  <span class="pill pill-gray">v2 missing</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <div class="section-title">How to use this UI</div>
+    <ul class="muted">
+      <li>Drop demo transcripts into <code>inputs/demo_calls</code> and onboarding transcripts into <code>inputs/onboarding_calls</code>.</li>
+      <li>Run <code>python scripts/run_pipeline.py</code> from the project root.</li>
+      <li>Reload this page to see newly created or updated accounts and versions.</li>
+    </ul>
+  </div>
+{% endblock %}
+

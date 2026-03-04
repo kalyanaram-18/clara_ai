@@ -1,0 +1,26 @@
+{
+  "account_id": "chat",
+  "company_name": null,
+  "business_hours": null,
+  "office_address": null,
+  "services_supported": [],
+  "emergency_definition": null,
+  "emergency_routing_rules": null,
+  "non_emergency_routing_rules": null,
+  "call_transfer_rules": null,
+  "integration_constraints": null,
+  "after_hours_flow_summary": null,
+  "office_hours_flow_summary": null,
+  "questions_or_unknowns": [
+    "Business hours not clearly specified in demo call (chat.txt).",
+    "Call transfer rules not clearly specified in demo call (chat.txt).",
+    "Company name not clearly specified in demo call (chat.txt).",
+    "Emergency definition not clearly specified in demo call (chat.txt).",
+    "Emergency routing rules not clearly specified in demo call (chat.txt).",
+    "Integration constraints not clearly specified in demo call (chat.txt).",
+    "Non-emergency routing rules not clearly specified in demo call (chat.txt).",
+    "Office address not clearly specified in demo call (chat.txt).",
+    "Services supported not clearly enumerated in demo call (chat.txt)."
+  ],
+  "notes": null
+}

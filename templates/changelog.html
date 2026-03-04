@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+
+{% block content %}
+  <div class="card">
+    <div class="section-title">Changelog for {{ account_id }}</div>
+    <p class="muted">Differences between v1 and v2 account memos.</p>
+  </div>
+
+  <div class="card">
+    <pre>{{ changelog_markdown }}</pre>
+  </div>
+{% endblock %}
+

@@ -1,0 +1,95 @@
+{
+  "name": "Account Voice Agent Automation Pipeline",
+  "description": "End-to-end automation that converts demo and onboarding call transcripts into versioned AI voice agent configurations using local rule-based parsing.",
+  "nodes": [
+    {
+      "id": "demo_file_trigger",
+      "type": "n8n-nodes-base.folderTrigger",
+      "name": "Watch Demo Call Folder",
+      "parameters": {
+        "path": "./inputs/demo_calls",
+        "pollingInterval": 60
+      }
+    },
+    {
+      "id": "onboarding_file_trigger",
+      "type": "n8n-nodes-base.folderTrigger",
+      "name": "Watch Onboarding Call Folder",
+      "parameters": {
+        "path": "./inputs/onboarding_calls",
+        "pollingInterval": 60
+      }
+    },
+    {
+      "id": "parse_demo",
+      "type": "n8n-nodes-base.executeCommand",
+      "name": "Parse Demo Calls & Generate v1",
+      "parameters": {
+        "command": "python ./scripts/generate_v1_agent.py"
+      }
+    },
+    {
+      "id": "parse_onboarding",
+      "type": "n8n-nodes-base.executeCommand",
+      "name": "Parse Onboarding Calls & Generate v2",
+      "parameters": {
+        "command": "python ./scripts/update_agent_v2.py"
+      }
+    },
+    {
+      "id": "run_full_pipeline",
+      "type": "n8n-nodes-base.executeCommand",
+      "name": "Run Full Batch Pipeline",
+      "parameters": {
+        "command": "python ./scripts/run_pipeline.py"
+      }
+    }
+  ],
+  "connections": {
+    "demo_file_trigger": {
+      "main": [
+        [
+          {
+            "node": "parse_demo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "onboarding_file_trigger": {
+      "main": [
+        [
+          {
+            "node": "parse_onboarding",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "parse_demo": {
+      "main": [
+        [
+          {
+            "node": "run_full_pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "parse_onboarding": {
+      "main": [
+        [
+          {
+            "node": "run_full_pipeline",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}
+
